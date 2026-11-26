@@ -1,0 +1,45 @@
+.hero {
+  height: auto;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.hero-side {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+}
+
+.hero-side .hero-intro,
+.hero-side .hero-art {
+  grid-area: 1 / 1;
+}
+
+.hero-side .hero-intro {
+  position: relative;
+  z-index: 4;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 0;
+  text-align: center;
+}
+
+.hero-intro p {
+  margin: 0 0 1em;
+}
+
+.hero-intro p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .hero-side {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .hero-side .hero-intro {
+    margin: 0 auto;
+    padding-left: 0;
+  }
+}
