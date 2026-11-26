@@ -3,22 +3,22 @@ import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('renders the current portfolio sections', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio-bb');
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('h1')?.textContent).toContain('Mücahit');
+    expect(element.querySelector('#about')).toBeTruthy();
+    expect(element.querySelector('#skills')).toBeTruthy();
+    expect(element.querySelector('#work')).toBeNull();
+    expect(element.querySelector('#contact')).toBeTruthy();
+    expect(element.querySelector('.scroll-note')).toBeNull();
+    expect(element.querySelector('.contact-content')).toBeNull();
+    expect(element.querySelector('#contact .section-label')).toBeNull();
+    expect(element.querySelector('.footer-mark')).toBeNull();
   });
 });
