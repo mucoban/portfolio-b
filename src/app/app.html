@@ -16,27 +16,7 @@
 
   <app-experiences />
 
-  <section class="skills section-shell" id="skills" aria-labelledby="skills-title">
-    <div class="section-label"><span>02</span> / ARAÇLARIM</div>
-    <div class="skills-heading">
-      <h2 id="skills-title">Fikirden arayüze,<br />her adımda <span>özen.</span></h2>
-      <p>Bu portfolyoda kullanılan ve örnek çalışmalarda yer verilen teknolojiler.</p>
-    </div>
-    <div class="skill-grid">
-      @for (skill of skills; track skill.name) {
-        <article class="skill-item">
-          <span class="skill-icon" [class]="'skill-icon ' + skill.tone" aria-hidden="true">{{
-            skill.icon
-          }}</span>
-          <div>
-            <h3>{{ skill.name }}</h3>
-            <p>{{ skill.note }}</p>
-          </div>
-          <span class="skill-arrow" aria-hidden="true">↗</span>
-        </article>
-      }
-    </div>
-  </section>
+  <app-skills />
 
   <section class="contact section-shell" id="contact" aria-label="İletişim">
     <div class="contact-shape shape-one"></div>
