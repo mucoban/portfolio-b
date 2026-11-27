@@ -12,7 +12,7 @@ describe('App', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelector('h1')?.textContent).toContain('Mücahit');
-    expect(element.querySelector('#about')).toBeTruthy();
+    expect(element.querySelector('#about')).toBeNull();
     expect(element.querySelector('#skills')).toBeTruthy();
     expect(element.querySelector('#work')).toBeNull();
     expect(element.querySelector('#contact')).toBeTruthy();
