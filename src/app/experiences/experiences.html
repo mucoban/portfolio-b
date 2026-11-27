@@ -1,0 +1,23 @@
+<section class="experiences section-shell" id="experiences" aria-labelledby="experiences-title">
+  <div class="section-label"><span>01</span> / TECRÜBELER</div>
+  <h2 id="experiences-title">Çalışma <span>hayatım.</span></h2>
+
+  <div class="experience-list">
+    @for (experience of experiences(); track experience.id) {
+      <article class="experience" [attr.aria-labelledby]="'experience-' + experience.id">
+        <div class="experience-details">
+          <h3 [id]="'experience-' + experience.id">{{ experience.company }}</h3>
+          <p class="experience-location">{{ experience.location }}</p>
+          <p class="experience-role">
+            <span class="experience-title">{{ experience.title }}</span>
+            <span class="experience-separator" aria-hidden="true">·</span>
+            <span class="experience-period">{{ experience.period }}</span>
+          </p>
+        </div>
+        <p class="experience-description">{{ experience.description }}</p>
+      </article>
+    } @empty {
+      <p class="experience-empty">Tecrübe bilgileri henüz eklenmedi.</p>
+    }
+  </div>
+</section>
