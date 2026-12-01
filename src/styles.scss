@@ -29,6 +29,17 @@ a { color: inherit; text-decoration: none; }
 .main-nav a { font-size: .82rem; font-weight: 600; transition: opacity .2s ease; }
 .main-nav a { color: #55635e; }
 .main-nav a:hover, .header-contact:hover { opacity: .65; }
+.language-select {
+  min-height: 32px;
+  padding-inline: .35rem;
+  border: 1px solid #a3afa8;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

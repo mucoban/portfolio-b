@@ -1,9 +1,13 @@
 <header class="site-header">
-  <a class="wordmark" href="#top" aria-label="Mucahit Coban, ana sayfa"> </a>
+  <a class="wordmark" href="#top" [attr.aria-label]="'ui.home' | translate"> </a>
 
-  <nav class="main-nav" aria-label="Ana menü">
-    <a href="#experiences">Work Experience</a>
-    <a href="#skills">Tech Stack</a>
+  <nav class="main-nav" [attr.aria-label]="'ui.menu' | translate">
+    <a href="#experiences">{{ 'ui.work' | translate }}</a>
+    <a href="#skills">{{ 'ui.tech' | translate }}</a>
+    <select class="language-select" [attr.aria-label]="'ui.language' | translate" (change)="setLanguage($event)">
+      <option value="en" [selected]="translate.currentLang() === 'en'">EN</option>
+      <option value="tr" [selected]="translate.currentLang() === 'tr'">TR</option>
+    </select>
   </nav>
 
   <div class="header-actions">
@@ -12,7 +16,7 @@
       href="mailto:webdeveloper.mucahitcoban@gmail.com"
       target="_blank"
       rel="noopener"
-      aria-label="E-posta yaz"
+      [attr.aria-label]="'ui.email' | translate"
     >
       <span class="mail-icon" aria-hidden="true"></span>
     </a>
@@ -22,7 +26,7 @@
       href="https://github.com/mucoban"
       target="_blank"
       rel="noopener"
-      aria-label="GitHub profili"
+      [attr.aria-label]="'ui.github' | translate"
     >
       <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path
@@ -36,7 +40,7 @@
       href="https://www.linkedin.com/in/front-end-developer-mucahit-coban"
       target="_blank"
       rel="noopener"
-      aria-label="LinkedIn profili"
+      [attr.aria-label]="'ui.linkedin' | translate"
     >
       <span class="linkedin-icon" aria-hidden="true">in</span>
     </a>

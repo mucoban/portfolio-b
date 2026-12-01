@@ -1,4 +1,4 @@
-<a class="skip-link" href="#main">İçeriğe geç</a>
+<a class="skip-link" href="#main">{{ 'ui.skip' | translate }}</a>
 
 <app-site-header />
 
@@ -9,11 +9,11 @@
 
   <app-skills />
 
-  <section class="contact section-shell" id="contact" aria-label="İletişim">
+  <section class="contact section-shell" id="contact" [attr.aria-label]="'ui.contact' | translate">
     <div class="contact-shape shape-one"></div>
     <div class="contact-shape shape-two"></div>
     <footer class="site-footer">
-      <span>© {{ currentYear }} Mucahit Coban</span><a href="#top">Başa dön ↑</a>
+      <span>© {{ currentYear }} Mucahit Coban</span><a href="#top">{{ 'ui.top' | translate }} ↑</a>
     </footer>
   </section>
 </main>

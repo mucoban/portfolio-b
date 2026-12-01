@@ -1,9 +1,10 @@
+import { portfolioTranslationProviders } from './i18n/portfolio-translations';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [App], providers: portfolioTranslationProviders }).compileComponents();
   });
 
   it('renders the current portfolio sections', async () => {

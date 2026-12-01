@@ -1,22 +1,22 @@
 <section class="experiences section-shell" id="experiences" aria-labelledby="experiences-title">
-  <h2 id="experiences-title" lang="en">Work <span>experience.</span></h2>
+  <h2 id="experiences-title">{{ 'ui.workLead' | translate }} <span>{{ 'ui.workAccent' | translate }}</span></h2>
 
   <div class="experience-list">
     @for (experience of experiences(); track experience.id) {
       <article class="experience" [attr.aria-labelledby]="'experience-' + experience.id">
         <div class="experience-details">
-          <h3 [id]="'experience-' + experience.id">{{ experience.company }}</h3>
-          <p class="experience-location">{{ experience.location }}</p>
+          <h3 [id]="'experience-' + experience.id">{{ experience.company | translate }}</h3>
+          <p class="experience-location">{{ experience.location | translate }}</p>
           <p class="experience-role">
-            <span class="experience-title">{{ experience.title }}</span>
+            <span class="experience-title">{{ experience.title | translate }}</span>
             <span class="experience-separator" aria-hidden="true">·</span>
-            <span class="experience-period">{{ experience.period }}</span>
+            <span class="experience-period">{{ experience.period | translate }}</span>
           </p>
         </div>
-        <p class="experience-description">{{ experience.description }}</p>
+        <p class="experience-description">{{ experience.description | translate }}</p>
       </article>
     } @empty {
-      <p class="experience-empty">Tecrübe bilgileri henüz eklenmedi.</p>
+      <p class="experience-empty">{{ 'ui.empty' | translate }}</p>
     }
   </div>
 </section>
