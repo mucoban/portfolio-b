@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -8,12 +8,10 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   host: { style: 'display: block' },
 })
 export class SiteHeader {
-  protected readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslateService);
+  protected readonly isTurkish = computed(() => this.translate.currentLang() === 'tr');
 
-  protected setLanguage(event: Event): void {
-    const { value } = event.target as HTMLSelectElement;
-    if (value === 'en' || value === 'tr') {
-      this.translate.use(value);
-    }
+  protected toggleLanguage(): void {
+    this.translate.use(this.isTurkish() ? 'en' : 'tr');
   }
 }

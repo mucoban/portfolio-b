@@ -4,10 +4,6 @@
   <nav class="main-nav" [attr.aria-label]="'ui.menu' | translate">
     <a href="#experiences">{{ 'ui.work' | translate }}</a>
     <a href="#skills">{{ 'ui.tech' | translate }}</a>
-    <select class="language-select" [attr.aria-label]="'ui.language' | translate" (change)="setLanguage($event)">
-      <option value="en" [selected]="translate.currentLang() === 'en'">EN</option>
-      <option value="tr" [selected]="translate.currentLang() === 'tr'">TR</option>
-    </select>
   </nav>
 
   <div class="header-actions">
@@ -44,5 +40,20 @@
     >
       <span class="linkedin-icon" aria-hidden="true">in</span>
     </a>
+    <span class="header-action-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="language-toggle"
+      [attr.aria-label]="(isTurkish() ? 'ui.switchToEnglish' : 'ui.switchToTurkish') | translate"
+      (click)="toggleLanguage()"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </svg>
+      <span>{{ isTurkish() ? 'TR' : 'EN' }}</span>
+    </button>
   </div>
 </header>
